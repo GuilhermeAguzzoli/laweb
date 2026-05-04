@@ -1,0 +1,146 @@
+{
+  "name": "Rotina - Refresh Token Bling (Corrigido)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "schedule-trigger",
+      "name": "A cada 2 horas"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "Blings",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "id": "get-credentials",
+      "name": "Buscar Credenciais",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.bling.com.br/Api/v3/oauth/token",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Basic {{ $btoa($json.client_id + ':' + $json.client_secret) }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $json.refresh_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "refresh-request",
+      "name": "Solicitar Novo Token"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "Blings",
+        "updateKey": "id",
+        "columns": "token, refresh_token"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "update-supabase",
+      "name": "Atualizar Supabase",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "A cada 2 horas": {
+      "main": [
+        [
+          {
+            "node": "Buscar Credenciais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Credenciais": {
+      "main": [
+        [
+          {
+            "node": "Solicitar Novo Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solicitar Novo Token": {
+      "main": [
+        [
+          {
+            "node": "Atualizar Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

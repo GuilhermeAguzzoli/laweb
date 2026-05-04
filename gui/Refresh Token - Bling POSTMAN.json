@@ -1,0 +1,698 @@
+{
+  "name": "Refresh Token - Bling POSTMAN",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $node[\"Get a row\"].json[\"id\"] }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "token",
+              "fieldValue": "={{ $node[\"HTTP Request\"].json[\"access_token\"] }}"
+            },
+            {
+              "fieldId": "refresh_token",
+              "fieldValue": "={{ $node[\"HTTP Request\"].json[\"refresh_token\"] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        320
+      ],
+      "id": "0de8d2bb-3a3b-4fe1-8f72-4e24546dbfba",
+      "name": "Supabase Update Tokens",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "2"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        336
+      ],
+      "id": "54e09868-c369-43ea-8018-a65c44f0202c",
+      "name": "Get a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "07dfa0a5-a756-4737-9588-cd1caab36268",
+              "name": "auth_basic",
+              "value": "={{ 'Basic ' + $json.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        336
+      ],
+      "id": "4c4a34f1-f17c-40ca-8a0f-c39a73dd8d67",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.bling.com.br/Api/v3/oauth/token",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            },
+            {
+              "name": "Accept",
+              "value": "1.0"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $json.auth_basic }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $json.refresh_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2720,
+        336
+      ],
+      "id": "708a3aeb-be07-4451-ab70-cad8321e30e7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "3"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        512
+      ],
+      "id": "abcaed70-a4a1-4b81-81c3-1538c97177a3",
+      "name": "Supabase - Get row (Inano id=3)",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "auth_basic",
+              "value": "={{ 'Basic ' + $json.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        512
+      ],
+      "id": "a6f37793-d62d-4b84-98e3-59a360c32b94",
+      "name": "Set - auth_basic (Inano)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.bling.com.br/Api/v3/oauth/token",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            },
+            {
+              "name": "Accept",
+              "value": "1.0"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $json.auth_basic }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $json.refresh_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2720,
+        512
+      ],
+      "id": "489d7b57-fdda-4069-9c8b-d5470633e100",
+      "name": "HTTP - Refresh (Inano)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.access_token }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2928,
+        512
+      ],
+      "id": "a85204ff-e996-42ba-9d57-672d61b62641",
+      "name": "IF - Got access_token (Inano)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $node[\"Supabase - Get row (Inano id=3)\"].json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "token",
+              "fieldValue": "={{ $node[\"HTTP - Refresh (Inano)\"].json.access_token }}"
+            },
+            {
+              "fieldId": "refresh_token",
+              "fieldValue": "={{ $node[\"HTTP - Refresh (Inano)\"].json.refresh_token }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3136,
+        512
+      ],
+      "id": "5a8865a5-7d13-4cbe-a704-753a586d8630",
+      "name": "Supabase - Update Tokens (Inano)",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "4"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        720
+      ],
+      "id": "f2f6e301-3552-4bb9-aa35-18c0da120f34",
+      "name": "Supabase - Get row (CCC id=4)",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "auth_basic",
+              "value": "={{ 'Basic ' + $json.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        720
+      ],
+      "id": "55df84ca-49c7-4625-93db-f8960aa3beba",
+      "name": "Set - auth_basic (CCC)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.bling.com.br/Api/v3/oauth/token",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            },
+            {
+              "name": "Accept",
+              "value": "1.0"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $json.auth_basic }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "name": "refresh_token",
+              "value": "={{ $json.refresh_token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2720,
+        720
+      ],
+      "id": "70d287e7-b7e1-4ec6-ab05-326a7dc43be7",
+      "name": "HTTP - Refresh (CCC)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.access_token }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2928,
+        720
+      ],
+      "id": "28ae7c99-0be5-468a-8b5e-a98dc660d2ef",
+      "name": "IF - Got access_token (CCC)"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $node[\"Supabase - Get row (CCC id=4)\"].json.id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "token",
+              "fieldValue": "={{ $node[\"HTTP - Refresh (CCC)\"].json.access_token }}"
+            },
+            {
+              "fieldId": "refresh_token",
+              "fieldValue": "={{ $node[\"HTTP - Refresh (CCC)\"].json.refresh_token }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3136,
+        720
+      ],
+      "id": "d5f1ff14-77cd-428d-9b73-7f63e733cfd3",
+      "name": "Supabase - Update Tokens (CCC)",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "28b9114e-06ed-4dcb-9a8f-a8071d1598f8",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2896,
+        336
+      ],
+      "id": "cea924ce-1803-4f66-bee1-fa2b23820d99",
+      "name": "IF - Got access_token Argon"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 50
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        1872,
+        512
+      ],
+      "id": "2be3e3c1-02e1-46ae-bc26-a30679f30327",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "path": "87c77fae-d3a1-4e31-a112-062bd4369fc1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        1872,
+        320
+      ],
+      "id": "12d1d4c9-c126-4ebd-b3ac-98aefb5ef81d",
+      "name": "Webhook",
+      "webhookId": "87c77fae-d3a1-4e31-a112-062bd4369fc1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "IF - Got access_token Argon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase - Get row (Inano id=3)": {
+      "main": [
+        [
+          {
+            "node": "Set - auth_basic (Inano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - auth_basic (Inano)": {
+      "main": [
+        [
+          {
+            "node": "HTTP - Refresh (Inano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - Refresh (Inano)": {
+      "main": [
+        [
+          {
+            "node": "IF - Got access_token (Inano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Got access_token (Inano)": {
+      "main": [
+        [
+          {
+            "node": "Supabase - Update Tokens (Inano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase - Get row (CCC id=4)": {
+      "main": [
+        [
+          {
+            "node": "Set - auth_basic (CCC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - auth_basic (CCC)": {
+      "main": [
+        [
+          {
+            "node": "HTTP - Refresh (CCC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP - Refresh (CCC)": {
+      "main": [
+        [
+          {
+            "node": "IF - Got access_token (CCC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Got access_token (CCC)": {
+      "main": [
+        [
+          {
+            "node": "Supabase - Update Tokens (CCC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Got access_token Argon": {
+      "main": [
+        [
+          {
+            "node": "Supabase Update Tokens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase - Get row (Inano id=3)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase - Get row (CCC id=4)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1aaf1bb9-1d67-423f-b80f-a6b13dbb788e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58e337f3175fcefadb5e4730e4c8b6cee816dc6b8647c1f4dcebfeda25c7ec25"
+  },
+  "id": "HDpXQJEVKthq4qUA",
+  "tags": []
+}

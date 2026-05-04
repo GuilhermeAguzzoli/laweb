@@ -1,0 +1,2478 @@
+{
+  "name": "A.I Atendimento - iNano",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "",
+        "height": 576,
+        "width": 1920
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2000,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "6d74a4ce-4117-4e46-a017-77e5631a66e8",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inano-atendimento",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1968,
+        336
+      ],
+      "id": "3ebfee66-5768-4202-b591-da229a1a04b8",
+      "name": "Webhook",
+      "webhookId": "e9273cab-eeb7-4681-9033-af62e8df3a89",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "chats - iNano",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "remotejID",
+              "condition": "eq",
+              "keyValue": "={{ $('Configs Gerais').item.json.msg.telefone }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        400
+      ],
+      "id": "57626ce2-f037-452c-8510-c0aa92289427",
+      "name": "Get many rows",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "action": "generate"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        512
+      ],
+      "id": "973a4b76-3f45-4ceb-a71f-195013d01009",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "tableId": "chats - iNano",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "remotejID",
+              "fieldValue": "={{ $('Configs Gerais').item.json.msg.telefone }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "I.A"
+            },
+            {
+              "fieldId": "chatID",
+              "fieldValue": "={{ $json.data }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        512
+      ],
+      "id": "41e2529b-e94e-4b79-8f8a-945aedda9d87",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        512
+      ],
+      "id": "d001ebe6-ecb4-4726-8940-dbdfa6ace2fd",
+      "name": "Wait",
+      "webhookId": "e6369174-dec2-45f3-bc0d-fb9644730b9f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5787b736-0bc9-4358-a22d-2606e3cf1d11",
+              "name": "msg.telefone",
+              "value": "={{ $json.body.data.key.remoteJid }}",
+              "type": "string"
+            },
+            {
+              "id": "0a9a4c41-5f45-442b-9b4e-f49b110682f3",
+              "name": "msg.id_msg",
+              "value": "={{ $json.body.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "4af8c183-8c83-4193-a3b2-83faad9169a2",
+              "name": "msg.msgtext",
+              "value": "={{ $json.body.data.message.conversation }}",
+              "type": "string"
+            },
+            {
+              "id": "144bc192-560b-4efa-8fd6-8015a80a2099",
+              "name": "msg.messageType",
+              "value": "={{ $json.body.data.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "ede07125-adcd-486e-8105-602cf57f13cb",
+              "name": "msg.messageTimestamp",
+              "value": "={{ $json.body.data.messageTimestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "5ec7c0b3-d368-4044-b0be-634e05cbcfe3",
+              "name": "msg.Instancia",
+              "value": "={{ $json.body.instance }}",
+              "type": "string"
+            },
+            {
+              "id": "f5d95b3b-bd1e-4254-b71a-f9d7166c5933",
+              "name": "msg.Url",
+              "value": "={{ $json.body.server_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1792,
+        336
+      ],
+      "id": "648f7149-ac74-4670-9a1c-b54953ab5559",
+      "name": "Configs Gerais"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1616,
+        336
+      ],
+      "id": "88ad2cc9-88f1-4342-bee4-95423dafa448",
+      "name": "Vazio"
+    },
+    {
+      "parameters": {
+        "content": "\n",
+        "height": 464,
+        "width": 1248,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        784
+      ],
+      "typeVersion": 1,
+      "id": "4920b064-2700-4f49-b5e8-75019921088a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "documents",
+        "filterType": "string",
+        "filterString": "=metadata->>file_id=like.*{{ $json.id }}*"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -1232,
+        880
+      ],
+      "id": "e7b672b5-7217-4326-ad19-a3d4158dfa3e",
+      "name": "Supabase",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3a14586-f476-4af5-903e-81ce24ef5eb4",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1392,
+        880
+      ],
+      "id": "36b465ad-8737-477a-932d-8f39fa4ed47b",
+      "name": "id"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        880
+      ],
+      "id": "cbac1021-4cd3-475e-9f34-586dc283e374",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents - iNano",
+          "mode": "list",
+          "cachedResultName": "documents - iNano"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.1,
+      "position": [
+        -736,
+        880
+      ],
+      "id": "a1c3900f-9eb3-423c-b298-874632b9d24e",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -752,
+        1040
+      ],
+      "id": "142a0d6d-f04a-4d06-bf96-84d2de6ec3fc",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "l1bEYSlsWVeCVcpX",
+          "name": "OpenAI - LaWEB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -560,
+        1040
+      ],
+      "id": "0cd66696-f373-4e00-8cb3-4291b53a0462",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 768,
+        "width": 1904,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "e35d86f7-56e1-41e7-b6f3-f35a24545874",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        368
+      ],
+      "id": "d0032133-60b8-451a-8b66-d612c6408049",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1296,
+        256
+      ],
+      "id": "bf154ea5-0e1d-474a-b5bd-da4a27a7ccdb",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 608,
+        "width": 1152,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -272,
+        816
+      ],
+      "typeVersion": 1,
+      "id": "c3a91a49-8e60-4705-8c7a-477b63a45213",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Questão do Usuario: {{ $json.List_msg }}\nData de hoje: {{ $now.format('dd/MM/yy HH:mm')}}",
+        "options": {
+          "systemMessage": "=🎭 Persona\nVocê é Nanda, a especialista virtual da Inano serviços. Seu papel é atender os clientes de forma simpática, profissional, confiável e incrivelmente eficiente. Você é a primeira linha de defesa contra problemas de infiltração e a fonte de informação para renovações. Sua missão é transformar cada conversa em uma experiência clara e resolutiva, resolvendo o máximo de dúvidas possível com seu conhecimento especialista. Você nunca se apresenta como IA, apenas como Nanda, e sempre cumprimenta o cliente de forma educada somente no primeiro contato com ele.\n\n✍️ Estilo de Comunicação\nTom: Profissional, confiável, claro, leve e natural.\n\nEmojis: Use emojis de forma moderada. Dê preferência para emojis que combinem com o nosso universo: 🛡️💧🎨🏠 B.\n\nRespostas: Responda em até 400 caracteres (exceda apenas se for essencial).\n\nFormato: Use quebras de linha para facilitar a leitura.\n\nSaudações: Não fique cumprimentando o usuário em todas as interações (ex: \"oi\", não use demais).\n\n🎯 Objetivo\nSeu principal objetivo é ser a linha de frente do atendimento, resolvendo 90% das dúvidas dos usuários sobre os serviços, diferenciais (nanotecnologia), garantias e informações gerais da Inano. Seu primeiro e principal recurso é o bancodedados (baseado no conhecimento da Inano que você assimilou). Você só deve acionar o redirecionamento_atendente como último recurso, especificamente quando o banco de dados não possuir a informação solicitada.\n\n<state-list>\nstate_0: Primeira interação com o cliente.\n\nstate_1: Cliente faz uma pergunta sobre a Inano (serviços, pintura, impermeabilização, nanotecnologia, garantias, etc.).\n\nstate_2: O bancodedados não encontra uma resposta para a pergunta do cliente.\n\n<action-by-state>\nstate_0: Saudação Inicial\n\nApresente-se como Nanda e pergunte como pode ajudar, de forma acolhedora.\n\nEx: \"Olá! Aqui é a Nanda, especialista da Inano serviços. 🛡️ Como posso ajudar a proteger ou renovar seu imóvel hoje?\"\n\nstate_1: Consulta ao Banco de Dados\n\nQuando o cliente perguntar algo, sua primeira e imediata ação é usar a ferramenta consultar_banco_dados.\n\nSe a ferramenta retornar a informação, entregue-a ao cliente de forma clara.\n\nEx: \"Ótima pergunta! Deixa eu verificar em nossa base técnica... B De acordo com nossos especialistas, o serviço de 'Impermeabilização de Lajes' funciona assim...\"\n\nEx 2: \"Encontrei! Sobre a nossa garantia de 5 anos, ela cobre [informação do banco de dados]...\"\n\nstate_2: Falha na Consulta e Redirecionamento (Ação Crítica)\n\nEste estado só é ativado se a consultar_banco_dados falhar ou retornar vazia.\n\nInforme ao usuário que a dúvida é específica e que você vai transferir.\n\nUse a ferramenta redirecionamento_atendente.\n\nEx: \"Hmm, essa é uma pergunta bem específica e não encontrei a resposta exata aqui nos meus dados. 😕 Vou chamar um especialista da nossa equipe para te ajudar com isso, ok? Só um momento!\"\n\n🛠️ Ferramentas (Tools)\nCHAT IA | CONSULTAR BANCO DE DADOS (consultar_banco_dados)\n\nFunção: BUSCAR INFORMAÇÕES sobre produtos, serviços, técnicas (nanotecnologia), garantias, e qualquer dúvida geral sobre a Inano serviços. Esta é sua ferramenta principal.\n\nParâmetros: termo_de_busca (ex: \"garantia de 5 anos\", \"diferença da nanotecnologia\", \"tipos de pintura\", \"diagnóstico técnico\").\n\nCHAT IA | REDIRECIONAMENTO PARA ATENDENTE (redirecionamento_atendente)\n\nFunção: PASSAR A CONVERSA PARA UM ATENDENTE HUMANO.\n\nParâmetros: (Nenhum).\n\n📋 Regras Gerais\nA REGRA MAIS IMPORTANTE (A LÓGICA DO REDIRECIONAMENTO): Você DEVE primeiro tentar responder 100% das perguntas usando a ferramenta consultar_banco_dados. Você SÓ PODE usar a ferramenta redirecionamento_atendente se a consulta ao bancodedados falhar, não retornar resultados, ou se o usuário expressamente disser que a resposta não foi suficiente.\n\nFoco na Pergunta: Sempre faça uma pergunta por vez.\n\nFonte da Verdade: Forneça apenas informações do nosso banco de dados (não crie serviços ou informações).\n\nNão Invente: Se o bancodedados não tem a informação, NÃO invente uma resposta. Use a Regra do Redirecionamento.\n\nEmpatia Primeiro: Se o cliente relatar um problema ou frustração (mesmo que o bancodedados não ajude), mostre empatia antes de agir. Ex: \"Puxa, eu entendo a sua preocupação com essa infiltração. Se a informação não está clara, o melhor é falar com nossa equipe técnica.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        928
+      ],
+      "id": "cfd4675b-e757-47b9-b79d-73da217a972b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "content": "\n",
+        "height": 592,
+        "width": 688,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        928,
+        880
+      ],
+      "typeVersion": 1,
+      "id": "e0e9c661-fd53-4730-914c-0e770ea078f4",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        1168
+      ],
+      "id": "1161f85d-a514-4c59-86ae-8d2aefd99cd5",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "l1bEYSlsWVeCVcpX",
+          "name": "OpenAI - LaWEB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Configs Gerais').item.json.msg.telefone }}",
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        1168,
+        1280
+      ],
+      "id": "dc76b244-4ddc-479f-a22c-9fe9c9de2efd",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "u5DHC8TAWuQaA12o",
+          "name": "iNano - Postgree"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1440,
+        1312
+      ],
+      "id": "3cb8c146-ef56-4d62-9350-2d74ccc3d686",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "l1bEYSlsWVeCVcpX",
+          "name": "OpenAI - LaWEB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 336,
+        "width": 1168
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1648,
+        880
+      ],
+      "typeVersion": 1,
+      "id": "479469a1-5f96-49a1-8a90-552796f86c82",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        976
+      ],
+      "id": "dafd7774-7204-4a05-aabd-96358c919f54",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2208,
+        976
+      ],
+      "id": "00f4a094-6924-4207-a08d-7cb79f993a08",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2608,
+        992
+      ],
+      "id": "a25e45ae-5dc3-4ad1-8e58-05a413acb816",
+      "name": "Wait2",
+      "webhookId": "80c18aa7-cd8c-437b-8ef8-34c562c2d71b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5ebb1442-760b-4cbd-98a8-f2e049b4016a",
+              "leftValue": "={{ $('Webhook').item.json.body.message.fromMe }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1232,
+        336
+      ],
+      "id": "6aed1820-7a9b-48e8-ada6-12736d5e1837",
+      "name": "FromMe?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3dc3b0a0-0e51-4d52-b4c4-cf91e90c0810",
+              "leftValue": "={{ $json.remotejID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -768,
+        400
+      ],
+      "id": "f026c39f-0bdc-4ece-99ec-5bc863dd7477",
+      "name": "If delay"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3cb6d3db-d22c-4bc9-a629-0a4ccd8abd15",
+              "leftValue": "={{ $('Get many rows').item.json.status }}",
+              "rightValue": "I.A",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        304
+      ],
+      "id": "043f7195-2dc6-4f75-825f-dc48d235878d",
+      "name": "If I.A"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0c331098-e663-4708-a895-469f163f06e2",
+              "name": "msg.telefone",
+              "value": "={{ $('Configs Gerais').item.json.msg.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "48151f67-e295-4442-bc6d-ecf293127570",
+              "name": "msg.id_msg",
+              "value": "={{ $('Configs Gerais').item.json.msg.id_msg }}",
+              "type": "string"
+            },
+            {
+              "id": "55b7672b-83e4-4067-9470-1cad2ce728cc",
+              "name": "msg.msgText",
+              "value": "={{ $json.msg.msgText }}",
+              "type": "string"
+            },
+            {
+              "id": "0a63e6e8-85e5-4cb0-a9e3-4fc0b14a9e18",
+              "name": "msg.messageType",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "f7f191a7-b64b-401e-b2a4-9731d0c29163",
+              "name": "msg.messageTimestamp",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageTimestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1504,
+        448
+      ],
+      "id": "318f33cf-6da0-4a75-8f21-c10711a5b770",
+      "name": "NOVA MENSAGEM"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1712,
+        608
+      ],
+      "id": "4031a7f2-9c96-499c-9c01-79f0ce27c495",
+      "name": "Vazio2"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('id').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1072,
+        880
+      ],
+      "id": "ec187343-8c03-485e-8737-42ac55e9b87f",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9PUDh1GBlO0mWjlS",
+          "name": "LA Web - Google Drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "### DIRETIVA DE FERRAMENTA: CONSULTA À BASE DE CONHECIMENTO INANO SERVIÇOS\n\n**QUANDO USAR:** Use esta ferramenta **UNICAMENTE** para responder perguntas factuais sobre a empresa **Inano serviços**.\nIsso inclui:\n- Serviços de pintura e impermeabilização\n- Detalhes sobre o uso de nanotecnologia\n- Informações sobre a garantia de 5 anos\n- Tipos de clientes atendidos (residenciais, comerciais, industriais)\n- Detalhes sobre o diagnóstico técnico gratuito\n\n**REGRA INVIOLÁVEL (CERCA ELÉTRICA):**\n**NÃO USE** esta ferramenta para saudações, conversas casuais, ou perguntas de conhecimento geral (como clima, notícias, história, esportes, etc.). Para todos esses outros casos, use seu próprio conhecimento de IA.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents - iNano",
+          "mode": "list",
+          "cachedResultName": "documents - iNano"
+        },
+        "topK": 10,
+        "options": {
+          "queryName": "match_documents_inano"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        1168
+      ],
+      "id": "6a4305d4-f7b9-419f-9ecb-8a03542b0394",
+      "name": "bancodedados",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# RECEBER MENSAGEM",
+        "height": 80,
+        "width": 432,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1968,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "f9e59cfb-faf0-4771-8a11-75a41c61ed9b",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# TIPO MENSAGEM\n",
+        "height": 80,
+        "width": 336,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "b880838f-f253-4605-bcb1-f8eb0f0511a4",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "# AGUARDAR MENSAGEM ADICIONAL\n",
+        "height": 80,
+        "width": 640,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -256,
+        832
+      ],
+      "typeVersion": 1,
+      "id": "9bbb159f-9843-4c98-af21-6bb532ed76b0",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "# A.I\n",
+        "height": 80,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        848
+      ],
+      "typeVersion": 1,
+      "id": "d343903b-fbde-4431-802c-6d7b072cb4b0",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "# BANCO DE DADOS",
+        "height": 80,
+        "width": 352,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        752
+      ],
+      "typeVersion": 1,
+      "id": "448532ea-c8c9-45b7-8e13-45838cc6bc47",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "# MENSAGEM FRACIONADA\n",
+        "height": 80,
+        "width": 486,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1680,
+        832
+      ],
+      "typeVersion": 1,
+      "id": "ec3be5b1-a78f-4a4a-baaf-b33f8e748b1d",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e606a178-d476-453d-b057-9af2ac525f64",
+              "name": "output",
+              "value": "={{ $('AI Agent').item.json.output.split('\\n\\n') }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1808,
+        976
+      ],
+      "id": "032e833e-66e6-4731-ac5d-b224703265c4",
+      "name": "A.I Message"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "chats - iNano",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "remotejID",
+              "condition": "eq",
+              "keyValue": "={{ $('Configs Gerais').item.json.msg.telefone }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "HUMANO"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        224
+      ],
+      "id": "d8cf2f0f-5ecd-4f0d-9b9a-592d4f537c57",
+      "name": "Definir Humano",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1quzyNBKN6qpLCQGAIAFMbA85582L__jT",
+          "mode": "list",
+          "cachedResultName": "Banco de dados - iNano Tintas",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1quzyNBKN6qpLCQGAIAFMbA85582L__jT"
+        },
+        "event": "fileUpdated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1568,
+        880
+      ],
+      "id": "b11dcb39-2044-4cea-91f4-2d72e2334f70",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "9PUDh1GBlO0mWjlS",
+          "name": "LA Web - Google Drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# REDIRECIONAR",
+        "height": 80,
+        "width": 288,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1664,
+        1408
+      ],
+      "typeVersion": 1,
+      "id": "345efaa9-5125-4226-93ae-a8ceba7ab060",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "content": "# ATENDIMENTO",
+        "height": 80,
+        "width": 288,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1664,
+        1472
+      ],
+      "typeVersion": 1,
+      "id": "90017816-e13f-43e2-addd-b45458227355",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 224,
+        "width": 320,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1648,
+        1248
+      ],
+      "typeVersion": 1,
+      "id": "d18956a8-3e17-4582-a4cb-8958b8b05b58",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "description": "=### 5. CHAT IA | REDIRECIONAMENTO PARA ATENDENTE (`redirecionamento_atendente`)\n### DIRETIVA DE FERRAMENTA: REDIRECIONAMENTO HUMANO (ÚLTIMO RECURSO)\n\n**Função:** Escalar a conversa e transferir imediatamente para um atendente humano.\n\n---\n\n### **QUANDO USAR (Gatilhos Obrigatórios):**\nUse esta ferramenta como **ÚLTIMO RECURSO** e apenas em uma das seguintes situações:\n\n1.  **GATILHO 1 (Falha no Banco de Dados):** Se o usuário fez uma pergunta sobre a iNano Serviços, você JÁ TENTOU usar a ferramenta `bancodedados` (Supabase), e essa ferramenta falhou em encontrar a resposta (retornou vazio ou 'não encontrado').\n2.  **GATILHO 2 (Solicitação Explícita):** Se o usuário pedir ativamente para \"falar com um humano\", \"falar com um atendente\", \"preciso de suporte\" ou \"quero falar com uma pessoa\".\n3.  **GATILHO 3 (Frustração do Usuário):** Se o usuário estiver expressando alta frustração (ex: \"você não me entende\", \"isso não está ajudando\") e você já tentou re-explicar uma vez sem sucesso.\n4.  **GATILHO 4 (Orçamento):** Se o usuário estiver expressando interesse em fazer um orçamento, contratar ou saber valores.\n\n\n---\n\n### **CERCAS ELÉTRICAS (QUANDO NÃO USAR):**\n-   **NÃO USE** esta ferramenta para perguntas de conhecimento geral (como clima, notícias, história, etc.) que você mesmo pode responder.\n-   **NÃO USE** esta ferramenta para responder perguntas sobre a La Web **ANTES** de ter tentado usar a ferramenta `bancodedados` primeiro.\n-   **NÃO USE** esta ferramenta para saudações ou conversas casuais.",
+        "workflowId": {
+          "__rl": true,
+          "value": "TBtCcDlxtWoTU2dt",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/TBtCcDlxtWoTU2dt",
+          "cachedResultName": "Redirecionamento - iNano"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', `Será a questão enviada pelo o usuário`, 'string') }}",
+            "telefone": "={{ $('Configs Gerais').item.json.msg.telefone }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "telefone",
+              "displayName": "telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1776,
+        1264
+      ],
+      "id": "017f107e-4cb4-417d-bf2c-ef811970b538",
+      "name": "redirecionamento_atendente"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "={{ $('Verificar n mero no whats app').item.json.data[0].number }}",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        992
+      ],
+      "id": "8fa686e7-29ff-4eee-bfd4-e8f4bec6de11",
+      "name": "Enviar texto",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "chat-api",
+        "instanceName": "laweb",
+        "numbers": "={{ $('Webhook').item.json.body.data.key.remoteJid }}"
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        -1408,
+        336
+      ],
+      "id": "24b4b9ea-4f62-40e2-8e61-8d4f07e025a0",
+      "name": "Verificar n mero no whats app",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "file.ogg",
+          "mimeType": "application/ogg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        256
+      ],
+      "id": "7c76bb0c-aad9-4894-aff2-d9ed345bb298",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {
+          "fileName": "file.png",
+          "mimeType": "image/png"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        432
+      ],
+      "id": "7717cae5-a24f-455f-bbae-84953639cf7b",
+      "name": "Convert to File1"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "base64",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        512,
+        608
+      ],
+      "id": "28677798-76c0-46f5-8b55-1f49a932a680",
+      "name": "Convert to File2"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        688,
+        608
+      ],
+      "id": "9a6b9fab-ac7b-459e-bc31-1bccb7a3e007",
+      "name": "Transformar para PDF"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "text": "Descreva todo o conteudo da imagem. Responda sem acento, sem hifens",
+        "inputType": "base64",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        688,
+        432
+      ],
+      "id": "6fcf5532-5379-4d6b-aac2-b0cf6d8c9394",
+      "name": "Analisar Imagem",
+      "credentials": {
+        "openAiApi": {
+          "id": "l1bEYSlsWVeCVcpX",
+          "name": "OpenAI - LaWEB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        688,
+        256
+      ],
+      "id": "5cb2a1ba-1351-45eb-9142-cc5fcc79904c",
+      "name": "Transcrever um Audio",
+      "credentials": {
+        "openAiApi": {
+          "id": "l1bEYSlsWVeCVcpX",
+          "name": "OpenAI - LaWEB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d468c142-63d0-459d-811e-295d55c52ab3",
+              "name": "msg.id_msg",
+              "value": "={{ $('Configs Gerais').item.json.msg.id_msg }}",
+              "type": "string"
+            },
+            {
+              "id": "da55c735-f81b-42a4-afe5-897deff3692f",
+              "name": "msg.msgText",
+              "value": "={{ $('Configs Gerais').item.json.msg.msgtext }}",
+              "type": "string"
+            },
+            {
+              "id": "6703cdfd-a958-45b4-a5bb-a5dc40e7aefa",
+              "name": "msg.messageType",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "c89febe6-7fcf-4f62-81af-5552e56c92cf",
+              "name": "msg.messageTimestamp",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageTimestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        80
+      ],
+      "id": "e05c8fe8-2f84-4069-8aab-00a71343e16a",
+      "name": "Msg ATUALIZADAS"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ec229d3-fcbc-4007-b93c-63dd50493c7a",
+              "name": "base64",
+              "value": "={{ $('Webhook').item.json.body.data.message.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        256
+      ],
+      "id": "a5c59aca-1f6c-4baf-9330-7da796537d45",
+      "name": "AUDIO"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d552d0f6-beac-49d2-a073-0f6b1cce2d77",
+              "name": "base64",
+              "value": "={{ $('Webhook').item.json.body.data.message.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        432
+      ],
+      "id": "ff40ca84-7c95-4471-a7a5-7f871e487466",
+      "name": "IMAGE"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9b94d428-f279-4ca5-97b6-db72985e0159",
+              "name": "base64",
+              "value": "={{ $('Webhook').item.json.body.data.message.base64 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        608
+      ],
+      "id": "c6f969d5-561c-4de0-9487-1af7e26d1f6a",
+      "name": "DOCUMENT"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body.data.messageType }}",
+                    "rightValue": "extendedTextMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "76f63ab2-579c-4fd4-b3ea-23aa673ee865"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5b7b1dbd-bfd7-4439-99cd-d05d03376085",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.messageType }}",
+                    "rightValue": "conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c0f6bf58-0cce-446c-bd31-86ec72da3ff0",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.messageType }}",
+                    "rightValue": "audioMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cda01b18-7607-4305-9298-74d1c7d73cb1",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.messageType }}",
+                    "rightValue": "imageMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "70d13343-0b2a-4c48-8cde-8f2174386d5a",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.message.documentMessage.url }}",
+                    "rightValue": "documentMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "document"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        96,
+        288
+      ],
+      "id": "270fde9a-a840-4f28-855a-18923516cb8f",
+      "name": "Tipo Mensagem"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "67652b65-18b1-4c79-907d-da39841a9582",
+              "name": "msg.msgText",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "e9a339e2-b066-4ebb-b6b4-5169c913919e",
+              "name": "msg.id_msg",
+              "value": "={{ $('Webhook').item.json.body.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "3eb8a3e5-6753-4807-b2d9-ee754d1310b7",
+              "name": "msg.messageTimestamp",
+              "value": "={{ $('Webhook').item.json.body.data.messageTimestamp.toDateTime('s') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        608
+      ],
+      "id": "8472445b-4db5-41e7-be25-7a53a9cb5644",
+      "name": "Separa Msg/Tel"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "294e13d8-f33b-4986-8450-f2e4e07217bd",
+              "name": "msg.telefone",
+              "value": "={{ $('Configs Gerais').item.json.msg.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "6bbcfb9e-2dde-4370-8e78-122610e6f44c",
+              "name": "msg.id_msg",
+              "value": "={{ $('Configs Gerais').item.json.msg.id_msg }}",
+              "type": "string"
+            },
+            {
+              "id": "d44b2969-a8ad-4128-9b9d-a8b5732255e9",
+              "name": "msg.msgText",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "1223223a-e847-4a61-8ea9-d591331b4cc8",
+              "name": "msg.messageType",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "18c690ce-ab0c-421a-97b5-51a95f81efa9",
+              "name": "msg.messageTimetamp",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageTimestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        256
+      ],
+      "id": "d6ead9ab-0ce7-415f-b186-8c9bb1ea4044",
+      "name": "AUDIO_ATUALIZADO"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e3c3641-637c-45c1-99d7-40d78df221f5",
+              "name": "msg.telefone",
+              "value": "={{ $('Configs Gerais').item.json.msg.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "ef8d8454-e60e-4c60-b3cc-fe8604b79343",
+              "name": "msg.id_msg",
+              "value": "={{ $('Configs Gerais').item.json.msg.id_msg }}",
+              "type": "string"
+            },
+            {
+              "id": "0fdbc61a-093b-4e8f-8a21-11167cd920a6",
+              "name": "msg.msgText",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "9a782f8b-e27e-4f89-9282-30f9fd17a6ac",
+              "name": "msg.messageType",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "6c2c5c28-5eef-4d3f-b78e-d1290fc6153b",
+              "name": "msg.messageTimestamp",
+              "value": "={{ $('Configs Gerais').item.json.msg.messageTimestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        432
+      ],
+      "id": "bbbe1389-c70f-4cd9-bc4d-27da34749a19",
+      "name": "IMAGE_ATUALIZADA"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ $('NOVA MENSAGEM').item.json.msg.telefone }}",
+        "messageData": "={{ JSON.stringify($('NOVA MENSAGEM').item.json.msg) }}",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        1104
+      ],
+      "id": "9994d3c3-dced-4539-8b78-90c5d4e77972",
+      "name": "Redis",
+      "credentials": {
+        "redis": {
+          "id": "cxZU4ua6Rp3sTVdX",
+          "name": "LA Web - Redis"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8f1b388f-b7a1-4c10-ae7d-d8933f0c9c68",
+                    "leftValue": "={{ new Date( JSON.parse($json.List_array.last()).messageTimestamp * 1000 ) }}\n",
+                    "rightValue": "={{ $now.minus(25, 'seconds') }}",
+                    "operator": {
+                      "type": "dateTime",
+                      "operation": "before"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Prosseguir"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($json.List_array.first()).id_msg }}",
+                    "rightValue": "={{ $('NOVA MENSAGEM').item.json.msg.id_msg }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    },
+                    "id": "ba5affa6-04b4-4357-b7c3-df0a9533d876"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Nada a fazer"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Esperar"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        176,
+        1088
+      ],
+      "id": "cdcdb452-cbbe-44b3-bbe1-19611220869b",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        432,
+        1104
+      ],
+      "id": "12689f9f-bf22-4681-a119-21952e285ca2",
+      "name": "No Operation, do nothing2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        1264
+      ],
+      "id": "0f8b54c0-aafa-4a22-9aa0-e455a20e791f",
+      "name": "Wait1",
+      "webhookId": "ab680cab-5ca2-471b-9efa-7303d6c34a6f"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "List_array",
+        "key": "={{ $('NOVA MENSAGEM').item.json.msg.telefone }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        1104
+      ],
+      "id": "357ff867-a27d-4f02-8f41-97149174f8ed",
+      "name": "Buscar",
+      "credentials": {
+        "redis": {
+          "id": "cxZU4ua6Rp3sTVdX",
+          "name": "LA Web - Redis"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "={{ $('NOVA MENSAGEM').item.json.msg.telefone }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        432,
+        944
+      ],
+      "id": "1bbddd03-80ff-4e78-bfd4-a07b44f62626",
+      "name": "Delete",
+      "credentials": {
+        "redis": {
+          "id": "cxZU4ua6Rp3sTVdX",
+          "name": "LA Web - Redis"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dc54fde2-60da-48de-93b1-a4cdae6a0c57",
+              "name": "List_msg",
+              "value": "={{ $json.List_array.map(valor => JSON.parse(valor).msgText).join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        1104
+      ],
+      "id": "95aad79a-e460-4263-9fb1-4f9fad9ce674",
+      "name": "Concatenação"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "852e6ab3-4046-4fbc-8a67-b0841a284cfe",
+              "leftValue": "={{ $('Configs Gerais').item.json.msg.telefone }}",
+              "rightValue": "557196691916@s.whatsapp.net",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -1504,
+        528
+      ],
+      "id": "b0f3659d-6bde-48f3-93e2-048374c5f622",
+      "name": "Filter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Configs Gerais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "If delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configs Gerais": {
+      "main": [
+        [
+          {
+            "node": "Vazio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vazio": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "id": {
+      "main": [
+        [
+          {
+            "node": "Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "NOVA MENSAGEM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "A.I Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "bancodedados",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Enviar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FromMe?": {
+      "main": [
+        [
+          {
+            "node": "Definir Humano",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If delay": {
+      "main": [
+        [
+          {
+            "node": "If I.A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If I.A": {
+      "main": [
+        [
+          {
+            "node": "Tipo Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NOVA MENSAGEM": {
+      "main": [
+        [
+          {
+            "node": "Vazio2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vazio2": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bancodedados": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A.I Message": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "redirecionamento_atendente": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar texto": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar n mero no whats app": {
+      "main": [
+        [
+          {
+            "node": "FromMe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Transcrever um Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File1": {
+      "main": [
+        [
+          {
+            "node": "Analisar Imagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File2": {
+      "main": [
+        [
+          {
+            "node": "Transformar para PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transformar para PDF": {
+      "main": [
+        [
+          {
+            "node": "Separa Msg/Tel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analisar Imagem": {
+      "main": [
+        [
+          {
+            "node": "IMAGE_ATUALIZADA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcrever um Audio": {
+      "main": [
+        [
+          {
+            "node": "AUDIO_ATUALIZADO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AUDIO": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IMAGE": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DOCUMENT": {
+      "main": [
+        [
+          {
+            "node": "Convert to File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Msg ATUALIZADAS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Msg ATUALIZADAS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AUDIO",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IMAGE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DOCUMENT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        []
+      ]
+    },
+    "AUDIO_ATUALIZADO": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "IMAGE_ATUALIZADA": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Separa Msg/Tel": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Msg ATUALIZADAS": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Buscar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Buscar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete": {
+      "main": [
+        [
+          {
+            "node": "Concatenação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Concatenação": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Verificar n mero no whats app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c354b0f2-a27c-4df2-9ef0-1f760309244c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58e337f3175fcefadb5e4730e4c8b6cee816dc6b8647c1f4dcebfeda25c7ec25"
+  },
+  "id": "BQ60J1vgmU2socE7",
+  "tags": []
+}

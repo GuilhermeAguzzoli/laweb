@@ -1,0 +1,1438 @@
+{
+  "name": "Enviar Pedidos - Bling",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "argon",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -624,
+        0
+      ],
+      "id": "d44a7763-5d3d-4534-b16b-d26bac9e1e4b",
+      "name": "argon",
+      "webhookId": "2bb03d0a-58c0-43c4-922b-ee0a3b0dcab7"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inano",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -624,
+        160
+      ],
+      "id": "97f47658-6df3-4ddb-988f-ce00d4353a0c",
+      "name": "inano",
+      "webhookId": "4bd8121d-ffb7-47e1-9bc7-339486ddafab"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fef197fa-1cb7-4bd9-be4a-f76ea8689d01",
+              "name": "dados",
+              "value": "={{ $json.body.data }}",
+              "type": "object"
+            },
+            {
+              "id": "59bd61d7-3101-472b-acea-f60b32f1ff74",
+              "name": "empresa",
+              "value": "argon",
+              "type": "string"
+            },
+            {
+              "id": "5bec464e-e782-44f9-995d-65347bca2b10",
+              "name": "evento",
+              "value": "={{ $json.body.event }}",
+              "type": "string"
+            },
+            {
+              "id": "77946bc1-edad-4be9-8223-f753a7ca47ef",
+              "name": "nome_formatado",
+              "value": "ARGON",
+              "type": "string"
+            },
+            {
+              "id": "3a580528-0d45-447b-9ed0-93da26f4a48f",
+              "name": "Marketplace",
+              "value": "={{(() => {\n  const id = String($json.body.data.loja.id);\n  const map = {\n    \"0\": \"Argon\",\n    \"205464461\": \"Mercado Livre\",\n    \"205540099\": \"TikTok Shop\",\n    \"205613236\": \"Shopee\",\n    \"205655667\": \"Amazon\",\n    \"205669378\": \"Amazon\",\n    \"205681491\": \"Amazon\",\n    \"205769133\": \"Mercado Livre Full\"\n  };\n  return map[id] || `Marketplace (${id})`;\n})()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -432,
+        0
+      ],
+      "id": "a7067001-e3d4-495d-b15f-0197197ba178",
+      "name": "dados argon"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fef197fa-1cb7-4bd9-be4a-f76ea8689d01",
+              "name": "dados",
+              "value": "={{ $json.body.data }}",
+              "type": "object"
+            },
+            {
+              "id": "59bd61d7-3101-472b-acea-f60b32f1ff74",
+              "name": "empresa",
+              "value": "inano",
+              "type": "string"
+            },
+            {
+              "id": "5a0f1eae-c591-4788-aefe-f0be59222baa",
+              "name": "evento",
+              "value": "={{ $json.body.event }}",
+              "type": "string"
+            },
+            {
+              "id": "c5ec18a9-ab39-4f87-bd99-11260e1ff131",
+              "name": "nome_formatado",
+              "value": "INANO TINTAS",
+              "type": "string"
+            },
+            {
+              "id": "3f37bd8f-65ca-4bbe-b069-79e2549ee59c",
+              "name": "Marketplace",
+              "value": "={{(() => {\n  const id = String($json.body.data.loja.id);\n  const map = {\n    \"0\": \"Oxa Brasil\",\n    \"205264111\": \"Mercado Livre\",\n    \"205276970\": \"Mercado Livre\",\n    \"205489208\": \"Shopee\",\n    \"205372190\": \"Amazon\",\n    \"205571704\": \"Magalu\",\n    \"205634313\": \"TikTok Shop\",\n    \"205794785\": \"Mercado Livre Full\",\n    \"205981964\": \"Mercado Livre\"\n  };\n  return map[id] || `Marketplace (${id})`;\n})()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -432,
+        160
+      ],
+      "id": "2444d325-ab81-4496-833d-9fee7b24951e",
+      "name": "dados inano"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "Blings",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "cliente",
+              "keyValue": "={{ $('Filter').item.json.empresa }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        160
+      ],
+      "id": "3de30645-224a-4c52-9a19-d63d609851df",
+      "name": "integracao",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.bling.com.br/Api/v3/pedidos/vendas/{{ $('Dados gerais').item.json.dados.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('integracao').item.json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        160
+      ],
+      "id": "c7ff940e-4b4a-4fcb-aad2-27eb4cfe1477",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -48,
+        144
+      ],
+      "id": "d7e921ee-bf99-4af9-9a91-d422e5f87317",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7a515f95-5b5b-40ce-83c9-830cf9a20963",
+              "name": "dados",
+              "value": "={{ $json.dados }}",
+              "type": "object"
+            },
+            {
+              "id": "8021b9d4-fbef-4f69-a28b-565614a8fd39",
+              "name": "empresa",
+              "value": "={{ $json.empresa }}",
+              "type": "string"
+            },
+            {
+              "id": "ff138d95-210a-4437-8ea1-6852d102fa81",
+              "name": "evento",
+              "value": "={{ $json.evento }}",
+              "type": "string"
+            },
+            {
+              "id": "c9bc7bc3-6b24-418c-9487-ca81f720c7e2",
+              "name": "nome_formatado",
+              "value": "={{ $json.nome_formatado }}",
+              "type": "string"
+            },
+            {
+              "id": "67900aa9-0daa-4c23-99d5-50572300ae2f",
+              "name": "Marketplace",
+              "value": "={{ $json.Marketplace }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        160
+      ],
+      "id": "5edf3942-42d9-47e2-85d3-2c08146ed41d",
+      "name": "Dados gerais"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "056de6a8-a131-4d2f-8a71-67583e1205b6",
+              "leftValue": "={{ $json.evento }}",
+              "rightValue": "order.created",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        160
+      ],
+      "id": "6ca6d731-2d41-4b3d-a313-fc7e677000ae",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b6fc358-ee78-4933-95ce-184c5dd747d4",
+              "name": "itens",
+              "value": "={{ $json.data.itens.map(item => ({\n  codigo: item.codigo,\n  quantidade: item.quantidade,\n  valor: item.valor,\n  descricao: item.descricao,\n  produto_id: item.produto.id\n})) }}",
+              "type": "array"
+            },
+            {
+              "id": "d6185874-3d80-4030-ae0d-d2b5c95fed64",
+              "name": "Data do Pedido",
+              "value": "={{ $json.data.data }}",
+              "type": "string"
+            },
+            {
+              "id": "696a7a1d-40ac-4ad4-b970-a6ffa9614be8",
+              "name": "data_prevista",
+              "value": "={{ $json.data.dataPrevista }}",
+              "type": "string"
+            },
+            {
+              "id": "a8b45f8f-25e0-45e3-82ce-b69084c5d3b0",
+              "name": "marketplace",
+              "value": "={{ $json.data.loja.id }}",
+              "type": "string"
+            },
+            {
+              "id": "3b2b6922-8945-4a2d-951a-cb7813ed9074",
+              "name": "taxafrete",
+              "value": "={{ $json.data.taxas.custoFrete }}",
+              "type": "string"
+            },
+            {
+              "id": "83ffe4cb-0fc6-4d8a-9379-27dcc0718dfe",
+              "name": "valor_base",
+              "value": "={{ $json.data.totalProdutos }}",
+              "type": "string"
+            },
+            {
+              "id": "6b05a548-449a-497b-8cbc-28f049e50b6d",
+              "name": "total_da_venda",
+              "value": "={{ $json.data.total }}",
+              "type": "string"
+            },
+            {
+              "id": "e7510b7b-f024-4b4f-a0a4-ba170dfbea8c",
+              "name": "Taxacomissao",
+              "value": "={{ $json.data.taxas.taxaComissao }}",
+              "type": "number"
+            },
+            {
+              "id": "8ff5f449-e91b-4454-8232-1dbbad25b8a1",
+              "name": "preçofrete",
+              "value": "={{ $json.data.transporte.frete }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        160
+      ],
+      "id": "84a73e60-15e3-4efb-9d7c-82720dec2560",
+      "name": "Formatar o HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.bling.com.br/Api/v3/produtos/{{ $json.produto_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('integracao').item.json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        240
+      ],
+      "id": "77cbb668-2dbe-4c16-89fa-a38888487829",
+      "name": "HTTP Request1",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1728,
+        160
+      ],
+      "id": "aa9af593-afcb-473c-999a-a90fa88bbb45",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "itens",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        160
+      ],
+      "id": "40bffab6-a2f8-4f8b-9911-f9d02855217b",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "resource": "groups-api",
+        "operation": "fetch-groups",
+        "instanceName": "laweb",
+        "searchMethod": "fetchAll"
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        -512
+      ],
+      "id": "bb03a85a-29b8-4b2a-af87-80c74f1aaad6",
+      "name": "Buscar grupos",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "93b08596-c2fa-4c28-b290-099f3825ee9a",
+              "leftValue": "={{ $json.subject }}",
+              "rightValue": "LA Web Sales",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2752,
+        -512
+      ],
+      "id": "2c2b7bde-af07-4342-b6be-12486088d562",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2624,
+        -512
+      ],
+      "id": "9a98b16e-599c-4add-ae60-5b84fc42a888",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        768
+      ],
+      "id": "d1bf550d-8396-419c-b094-4656cc8c14f3",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 416,
+        "width": 976,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "387cd99f-e56e-4fbc-abeb-0bf379b30ed3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# NÃO DUPLICAR PRODUTO",
+        "height": 80,
+        "width": 496,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        -32
+      ],
+      "typeVersion": 1,
+      "id": "6c13169a-00bb-4b64-aad2-64ed07f10a76",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 432,
+        "width": 1440,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        912,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "5f997de2-0d6c-483f-bc4f-5238f74171e4",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "# ENVIO PRODUTO NOVO",
+        "height": 80,
+        "width": 432,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        -32
+      ],
+      "typeVersion": 1,
+      "id": "d74527a3-cd5b-4020-b291-e6c8ca924de8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 608,
+        "width": 448,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -704,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "36848f10-5bb2-4719-8c33-37ec1df8c47f",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# EMPRESAS",
+        "height": 80,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -656,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "a6fee389-2246-4b75-8e88-49cc7b96b118",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 608,
+        "width": 672,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        512
+      ],
+      "typeVersion": 1,
+      "id": "7bd81734-57db-4551-bd91-0190c9250f7c",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# VERIFICAR PRODUTO FALTANDO",
+        "height": 80,
+        "width": 608,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "1e41e439-0199-4c33-b016-969ae890969c",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "pZOtdwN9domRmNZo",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/pZOtdwN9domRmNZo",
+          "cachedResultName": "Bling - OxaBrasil"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "inano "
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        624
+      ],
+      "id": "c79c7c01-02df-4aad-a663-a41a73105ba7",
+      "name": "Call 'Bling - iNano'"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "awArhYKjQMOVvAHS",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/awArhYKjQMOVvAHS",
+          "cachedResultName": "Bling - Argon"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        768
+      ],
+      "id": "eeeb4cf7-5a9c-481b-b653-3f749628200d",
+      "name": "Call 'Bling - Argon'"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 592,
+        "width": 576,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2400,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "242c33ba-e0e2-4be8-9482-47e62df7c8c8",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "# ENVIO MENSAGEM",
+        "height": 80,
+        "width": 352,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2464,
+        -128
+      ],
+      "typeVersion": 1,
+      "id": "26747992-8487-499f-a659-41773b6119a9",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71754983-9525-424d-8626-21fd83c7dc23",
+              "leftValue": "={{ $json.error }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        160
+      ],
+      "id": "6c55af35-13f5-457b-9427-bd10a6b9ad49",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "tableId": "=pedidos {{ $json.empresa }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "id_pedido_bling",
+              "fieldValue": "={{ $json.dados.id }}"
+            },
+            {
+              "fieldId": "cliente",
+              "fieldValue": "={{ $json.empresa }}"
+            },
+            {
+              "fieldId": "marketplace",
+              "fieldValue": "={{ $json.Marketplace }}"
+            },
+            {
+              "fieldId": "valor_total",
+              "fieldValue": "={{ $('Dados gerais').item.json.dados.total }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        480,
+        160
+      ],
+      "id": "ce4742e8-92c2-441b-b182-aa48bf7c3c37",
+      "name": "Supabase_Argon1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "s7hV6Hh0Ojvk4Swn",
+          "name": "LA Web - Supabase"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "={{ $json.id }}",
+        "messageText": "={{ $('Code in JavaScript').item.json.mensagem }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2896,
+        -512
+      ],
+      "id": "088e3038-2dcd-4774-b7bd-0b4ecb667424",
+      "name": "Enviar texto5",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# BUSCAR GRUPO\n",
+        "height": 256,
+        "width": 784,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2352,
+        -592
+      ],
+      "typeVersion": 1,
+      "id": "6dcdcc87-4765-45bd-9586-385809f1a059",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d6185874-3d80-4030-ae0d-d2b5c95fed64",
+              "name": "Data do Pedido",
+              "value": "={{ $('HTTP Request').item.json.data.data }}",
+              "type": "string"
+            },
+            {
+              "id": "696a7a1d-40ac-4ad4-b970-a6ffa9614be8",
+              "name": "data_prevista",
+              "value": "={{ $('HTTP Request').item.json.data.dataPrevista }}",
+              "type": "string"
+            },
+            {
+              "id": "a137d8ea-ce8c-4e97-8e57-c20ea2fe298f",
+              "name": "taxafrete",
+              "value": "={{ $('Formatar o HTTP Request').item.json.taxafrete }}",
+              "type": "string"
+            },
+            {
+              "id": "6b05a548-449a-497b-8cbc-28f049e50b6d",
+              "name": "total_da_venda",
+              "value": "={{ $('HTTP Request').item.json.data.total }}",
+              "type": "number"
+            },
+            {
+              "id": "ae6419ea-f281-4ed1-9292-4867f06ea598",
+              "name": "Marketplace",
+              "value": "={{ $('Dados gerais').item.json.Marketplace }}",
+              "type": "string"
+            },
+            {
+              "id": "c7d5095b-a876-4231-9fcd-95ca032f317d",
+              "name": "Taxacomissao",
+              "value": "={{ $('Formatar o HTTP Request').item.json.Taxacomissao }}",
+              "type": "number"
+            },
+            {
+              "id": "e4f784e9-066f-4b0f-b95c-d1401dc03512",
+              "name": "precofrete",
+              "value": "={{ $('Formatar o HTTP Request').item.json['preçofrete'] }}",
+              "type": "number"
+            },
+            {
+              "id": "18182ad4-6b02-4255-b9d8-f54b2b1fc5d2",
+              "name": "codigo",
+              "value": "={{ $json.data.codigo }}",
+              "type": "string"
+            },
+            {
+              "id": "4ef2d9f1-2445-401e-bb6e-56b52242df47",
+              "name": "quantidade",
+              "value": "={{ $('Split Out').item.json.quantidade }}",
+              "type": "number"
+            },
+            {
+              "id": "00a72790-a25a-461a-a625-a056f367ea4d",
+              "name": "valor",
+              "value": "={{ $('Split Out').item.json.valor }}",
+              "type": "number"
+            },
+            {
+              "id": "de3b22aa-e119-486d-b6ec-91a169059047",
+              "name": "descricao",
+              "value": "={{ $json.data.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "e5512063-92b3-4f50-9329-3097c2926564",
+              "name": "produto_id",
+              "value": "={{ $json.data.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cf780e25-9c57-41f9-9048-40556f32c098",
+              "name": "estoquevirtual",
+              "value": "={{ $json.data.estoque.saldoVirtualTotal }}",
+              "type": "string"
+            },
+            {
+              "id": "3f1224eb-e0b9-4d0d-a3b9-7984e5652e4d",
+              "name": "cliente",
+              "value": "={{ $('integracao').item.json.cliente }}",
+              "type": "string"
+            },
+            {
+              "id": "7bd19618-e1ec-4cf3-a9e3-a11b19beac43",
+              "name": "id_pedido",
+              "value": "={{ $('HTTP Request').item.json.data.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1920,
+        64
+      ],
+      "id": "df4b2c2c-fdbd-4b5b-b41e-ed4b5729cad3",
+      "name": "Formatar o HTTP Request3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fef197fa-1cb7-4bd9-be4a-f76ea8689d01",
+              "name": "dados",
+              "value": "={{ $json.body.data }}",
+              "type": "object"
+            },
+            {
+              "id": "59bd61d7-3101-472b-acea-f60b32f1ff74",
+              "name": "empresa",
+              "value": "ccc",
+              "type": "string"
+            },
+            {
+              "id": "5a0f1eae-c591-4788-aefe-f0be59222baa",
+              "name": "evento",
+              "value": "={{ $json.body.event }}",
+              "type": "string"
+            },
+            {
+              "id": "c5ec18a9-ab39-4f87-bd99-11260e1ff131",
+              "name": "nome_formatado",
+              "value": "CHORANDO COM CEBOLA",
+              "type": "string"
+            },
+            {
+              "id": "3f37bd8f-65ca-4bbe-b069-79e2549ee59c",
+              "name": "Marketplace",
+              "value": "={{(() => {\n  const id = String($json.body.data.loja.id);\n  const map = {\n    \"0\": \"CCC\",\n    \"205735935\": \"Mercado Livre\",\n    \"205819221\": \"Amazon\"\n  };\n  return map[id] || `Marketplace (${id})`;\n})()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -432,
+        320
+      ],
+      "id": "bb9b36ce-c865-4020-aa36-9be178308131",
+      "name": "dados ccc"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chorandocomcebola",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -624,
+        320
+      ],
+      "id": "d185ffc7-861d-4717-9424-efafc2a179f7",
+      "name": "ccc",
+      "webhookId": "4bd8121d-ffb7-47e1-9bc7-339486ddafab"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "b5c0W7FTYC6rhD0S",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/b5c0W7FTYC6rhD0S",
+          "cachedResultName": "Bling - CCC"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        912
+      ],
+      "id": "9735d876-1739-4d9c-be8f-a1d707531a74",
+      "name": "Call 'Bling - CCC'"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "=5521982515616@s.whatsapp.net",
+        "messageText": "={{ $json.mensagem }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        80
+      ],
+      "id": "aadd9403-0981-4e4f-8b93-f4d1a0abe166",
+      "name": "LEO",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "=5571981256591@s.whatsapp.net",
+        "messageText": "={{ $json.mensagem }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2560,
+        352
+      ],
+      "id": "b81956a1-9d83-4b3a-b7b3-837d09bc5781",
+      "name": "gui",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function formatarMensagemPedidoCompleto(items) {\n\tif (!items || items.length === 0) {\n\t\treturn \"⚠️ Nenhum item processado encontrado para gerar a mensagem.\";\n\t}\n\tconst itensProcessados = items.map(item => item.json);\n\tconst dadosEntrada = itensProcessados[0];\n\n\tconst cliente = dadosEntrada.cliente || dadosEntrada.nome_empresa || \"EMPRESA DESCONHECIDA\";\n\tconst dataPedido = dadosEntrada[\"Data do Pedido\"] || dadosEntrada.data_pedido || \"N/D\";\n\tconst dataPrevistaRaw = dadosEntrada.data_prevista;\n\tconst dataPrevista =\n\t\t!dataPrevistaRaw || dataPrevistaRaw === \"0000-00-00\"\n\t\t\t? \"Não definida\"\n\t\t\t: dataPrevistaRaw;\n\tconst valorTotal = parseFloat(dadosEntrada.total_da_venda) || parseFloat(dadosEntrada.total_pedido) || 0;\n\n\tconst marketplaceMap = {\n\t\t// Argon\n\t\t\"205464461\": \"Mercado Livre\",\n\t\t\"205540099\": \"TikTok Shop\",\n\t\t\"205613236\": \"Shopee\",\n\t\t\"205655667\": \"Amazon\",\n\t\t\"205669378\": \"Amazon\",\n\t\t\"205681491\": \"Amazon\",\n\t\t\"205769133\": \"Mercado Livre Full\",\n\t\t// CCC\n\t\t\"205735935\": \"Mercado Livre\",\n\t\t\"205819221\": \"Amazon\",\n\t\t// Oxa (iNano)\n\t\t\"205264111\": \"Mercado Livre\",\n\t\t\"205276970\": \"Mercado Livre\",\n\t\t\"205489208\": \"Shopee\",\n\t\t\"205372190\": \"Amazon\",\n\t\t\"205571704\": \"Magalu\",\n\t\t\"205634313\": \"TikTok Shop\",\n\t\t\"205794785\": \"Mercado Livre Full\",\n\t\t\"205981964\": \"Mercado Livre\"\n\t};\n\n\tconst lojaId = dadosEntrada.loja_id || dadosEntrada.marketplace;\n\tconst marketplace =\n\t\tdadosEntrada.Marketplace ||\n\t\tmarketplaceMap[String(lojaId)] ||\n\t\t`Marketplace (${lojaId})`;\n\n\tlet mensagem =\n\t\t`📦 *PEDIDO PENDENTE EM ${cliente.toUpperCase()}*\\n\\n` +\n\t\t`📅 *Data do Pedido:* ${dataPedido}\\n` +\n\t\t`📆 *Data Prevista:* ${dataPrevista}\\n\\n` +\n\t\t`------------------------\\n\\n` +\n\t\t`🧾 *Contém ${itensProcessados.length} item(s):*\\n`;\n\n\titensProcessados.forEach((item, index) => {\n\t\tconst codigo = item.codigo || \"N/D\";\n\t\tconst descricao = item.descricao || \"N/D\";\n\t\tconst status = item.status_pedido || item.situacao || item.status || \"N/D\";\n\t\tconst quantidade = item.quantidade || \"N/D\";\n\t\tconst valor = parseFloat(item.valor) || 0;\n\t\tmensagem +=\n\t\t\t`\\n📦 *Produto ${index + 1}:*\\n` +\n\t\t\t`Código SKU: ${codigo}\\n` +\n\t\t\t`Descrição: ${descricao}\\n` +\n\t\t\t`Status: ${status}\\n` +\n\t\t\t`Quantidade: ${quantidade}\\n` +\n\t\t\t`Valor: R$ ${valor.toFixed(2)}\\n`;\n\t});\n\n\tmensagem +=\n\t\t`\\n------------------------\\n\\n` +\n\t\t`*Valor total da venda:* R$ ${valorTotal.toFixed(2)}\\n` +\n\t\t`*Marketplace:* ${marketplace}\\n\\n` +\n\t\t`Bora Time!!!`;\n\n\treturn mensagem;\n}\n\nconst mensagem = formatarMensagemPedidoCompleto(items);\nreturn [{ json: { mensagem } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        160
+      ],
+      "id": "6e5043ac-699a-454b-ab3b-b0199061009d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "=557191539918@s.whatsapp.net",
+        "messageText": "={{ $json.mensagem }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        0
+      ],
+      "id": "f4a55e67-06c2-4281-84b2-0cf18efe4b43",
+      "name": "gabriel",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "laweb",
+        "remoteJid": "=557183455347@s.whatsapp.net",
+        "messageText": "={{ $json.mensagem }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        208
+      ],
+      "id": "1e06f7ba-e3ec-4fa7-a1f4-dd90ffbee7ee",
+      "name": "Marcelo",
+      "credentials": {
+        "evolutionApi": {
+          "id": "KTI2WXyapRD6ynCl",
+          "name": "Evolution - LA Web"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "argon": {
+      "main": [
+        [
+          {
+            "node": "dados argon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "inano": {
+      "main": [
+        [
+          {
+            "node": "dados inano",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dados argon": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dados inano": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "integracao": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Formatar o HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Dados gerais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados gerais": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Supabase_Argon1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatar o HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Formatar o HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar grupos": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Call 'Bling - iNano'",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'Bling - Argon'",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call 'Bling - CCC'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase_Argon1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "integracao",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatar o HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ccc": {
+      "main": [
+        [
+          {
+            "node": "dados ccc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dados ccc": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "LEO",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "gui",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "gabriel",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Marcelo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "59538ffb-4c91-4833-8049-338456a42560",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58e337f3175fcefadb5e4730e4c8b6cee816dc6b8647c1f4dcebfeda25c7ec25"
+  },
+  "id": "PCOXsU7w4MpY2Apb",
+  "tags": []
+}
